@@ -6,8 +6,8 @@
 
 :root {
 	--bg: #0f1219; /* page background */
-	--accent: #7b8fff; /* links, highlights */
-	--accent-dark: #2337ff;
+	--accent: #49a7d8; /* links, highlights */
+	--accent-warm: #ddaa34; /* decoration only, not links */
 	--black: 235, 238, 245; /* headings */
 	--gray: 160, 175, 210; /* secondary text (dates, captions) */
 	--gray-light: 35, 40, 58; /* subtle surfaces (code bg, borders) */
@@ -34,8 +34,7 @@ body {
 	color: rgb(var(--gray-dark));
 	font-size: 20px;
 	line-height: 1.7;
-	/* TODO: Decide if I like everything lowercase or not */
-	/*text-transform: lowercase;*/
+	text-transform: lowercase;
 }
 
 main {
@@ -114,6 +113,12 @@ img {
 	max-width: 100%;
 	height: auto;
 	border-radius: 8px;
+}
+
+/* Keep code as written, since the body is lowercased */
+code,
+pre {
+	text-transform: none;
 }
 
 code {
