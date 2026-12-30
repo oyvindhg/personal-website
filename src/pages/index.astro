@@ -1,98 +1,65 @@
 ---
-import { getCollection } from 'astro:content';
-import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
 import FormattedDate from '../components/FormattedDate.astro';
-import Header from '../components/Header.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { getNotes } from '../utils/notes';
 
-const [latestNote] = (await getCollection('blog')).sort(
-	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-);
+const [latestNote] = await getNotes();
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-		<style>
-			.intro {
-				margin-bottom: 2.5rem;
-			}
-
-			.intro h1 {
-				margin-bottom: 0.5rem;
-			}
-
-			.all-posts {
-				margin-top: 1.5rem;
-				font-size: 0.95rem;
-			}
-
-			.card {
-				border: 1px solid rgb(var(--gray-light));
-				border-radius: 8px;
-				padding: 1.5rem;
-				text-decoration: none;
-				display: inline-block;
-				transition: border-color 0.2s ease;
-			}
-
-			.card:hover {
-				border-color: var(--accent);
-			}
-
-			.card h2 {
-				margin: 0 0 0.5rem;
-				font-size: 1.2rem;
-				color: rgb(var(--black));
-			}
-
-			.card p {
-				margin: 0;
-				color: rgb(var(--gray));
-				font-size: 0.95rem;
-			}
-		</style>
-	</head>
-	<body>
-		<Header />
-		<main>
-			<section class="intro">
-				<h1>Hei, hei</h1>
-				<p>
-					I'm Øyvind, a Norwegian backend engineer living in Tokyo. I want this site to
-					be a little creative outlet where I can make some cool stuff, and
-					maybe share thoughts about life, software, or whatever else I feel
-					like. Read more about me
-					<a href={`/about`}>here</a>, or check out what I'm up to
-					<a href={`/now`}>now</a>.
+<Base title={SITE_TITLE} description={SITE_DESCRIPTION}>
+	<section class="intro">
+		<h1>Hei, hei</h1>
+		<p>
+			I'm Øyvind, a Norwegian backend engineer living in Tokyo. I want this site
+			to be a little creative outlet where I can make some cool stuff, and maybe
+			share thoughts about life, software, or whatever else I feel like. Read
+			more about me
+			<a href="/about">here</a>, or check out what I'm up to
+			<a href="/now">now</a>.
+		</p>
+	</section>
+	<section>
+		<p>Here is my first visualization:</p>
+		<div class="fit">
+			<Card title="Japan" href="/things/japan">
+				Places I've been to across Japan, with photos.
+			</Card>
+		</div>
+	</section>
+	{
+		latestNote && (
+			<section>
+				<p>And I've also written a note:</p>
+				<div class="fit">
+					<Card title={latestNote.data.title} href={`/notes/${latestNote.id}/`}>
+						<FormattedDate date={latestNote.data.pubDate} />
+					</Card>
+				</div>
+				<p class="all-notes">
+					<a href="/notes">All notes →</a>
 				</p>
 			</section>
-			<section>
-				<p>Here is my first visualization:</p>
-				<a class="card" href="/things/japan">
-					<h2>Japan</h2>
-					<p>Places I've been to across Japan, with photos.</p>
-				</a>
-			</section>
-			{
-				latestNote && (
-					<section>
-						<p>And I've also written a note:</p>
-						<a class="card" href={`/notes/${latestNote.id}/`}>
-							<h2>{latestNote.data.title}</h2>
-							<p>
-								<FormattedDate date={latestNote.data.pubDate} />
-							</p>
-						</a>
-						<p class="all-posts">
-							<a href="/notes">All notes →</a>
-						</p>
-					</section>
-				)
-			}
-		</main>
-		<Footer />
-	</body>
-</html>
+		)
+	}
+</Base>
+<style>
+	.intro {
+		margin-bottom: 2.5rem;
+	}
+
+	.intro h1 {
+		margin-bottom: 0.5rem;
+	}
+
+	.all-notes {
+		margin-top: 1.5rem;
+		font-size: 0.95rem;
+	}
+
+	/* Shrink the card to fit its text */
+	.fit {
+		display: inline-block;
+	}
+</style>

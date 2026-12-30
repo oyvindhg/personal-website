@@ -1,20 +1,21 @@
 ---
-import { type CollectionEntry, getCollection, render } from 'astro:content';
-import BlogPost from '../../layouts/BlogPost.astro';
+import { type CollectionEntry, render } from 'astro:content';
+import Note from '../../layouts/Note.astro';
+import { getNotes } from '../../utils/notes';
 
 export async function getStaticPaths() {
-	const posts = await getCollection('blog');
-	return posts.map((post) => ({
-		params: { slug: post.id },
-		props: post,
+	const notes = await getNotes();
+	return notes.map((note) => ({
+		params: { slug: note.id },
+		props: note,
 	}));
 }
-type Props = CollectionEntry<'blog'>;
+type Props = CollectionEntry<'notes'>;
 
-const post = Astro.props;
-const { Content } = await render(post);
+const note = Astro.props;
+const { Content } = await render(note);
 ---
 
-<BlogPost {...post.data}>
+<Note {...note.data}>
 	<Content />
-</BlogPost>
+</Note>

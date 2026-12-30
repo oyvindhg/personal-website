@@ -1,0 +1,35 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import type { ComponentProps } from 'astro/types';
+
+// The shared shell for every page: head, header, main and footer.
+type Props = ComponentProps<typeof BaseHead> & {
+	/** Let the content fill the full width instead of the 720px column. */
+	wide?: boolean;
+};
+
+const { wide = false, ...head } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead {...head} />
+	</head>
+	<body>
+		<Header />
+		<main class:list={{ wide }}>
+			<slot />
+		</main>
+		<Footer />
+	</body>
+</html>
+<style>
+	.wide {
+		width: calc(100% - 2em);
+		max-width: 100%;
+		margin: 0;
+	}
+</style>
